@@ -1,0 +1,49 @@
+CREATE DATABASE ProyectosBD;
+GO
+
+USE ProyectosBD;
+GO
+
+-- 1. Tabla Clientes
+CREATE TABLE Clientes (
+    IdCliente INT PRIMARY KEY IDENTITY(1,1), -- Cambiado de AUTO_INCREMENT
+    Nombre VARCHAR(100) NOT NULL,
+    Email VARCHAR(100),
+    Telefono VARCHAR(20)
+);
+GO
+
+-- 2. Tabla Empleados
+CREATE TABLE Empleados (
+    IdEmpleado INT PRIMARY KEY IDENTITY(1,1), -- Cambiado de AUTO_INCREMENT
+    Nombre VARCHAR(100) NOT NULL,
+    Cargo VARCHAR(50),
+    Email VARCHAR(100)
+);
+GO
+
+-- 3. Tabla Proyectos
+CREATE TABLE Proyectos (
+    IdProyecto INT PRIMARY KEY IDENTITY(1,1), -- Cambiado de AUTO_INCREMENT
+    Nombre VARCHAR(100) NOT NULL,
+    Descripcion TEXT,
+    FechaInicio DATE,
+    FechaFin DATE,
+    IdCliente INT NOT NULL,
+    FOREIGN KEY (IdCliente) REFERENCES Clientes(IdCliente)
+);
+GO
+
+-- 4. Tabla Tareas
+CREATE TABLE Tareas (
+    IdTarea INT PRIMARY KEY IDENTITY(1,1), -- Cambiado de AUTO_INCREMENT
+    Nombre VARCHAR(100) NOT NULL,
+    Estado VARCHAR(30),
+    FechaInicio DATE,
+    FechaFin DATE,
+    IdProyecto INT NOT NULL,
+    IdEmpleado INT NULL,
+    FOREIGN KEY (IdProyecto) REFERENCES Proyectos(IdProyecto),
+    FOREIGN KEY (IdEmpleado) REFERENCES Empleados(IdEmpleado)
+);
+GO
